@@ -413,6 +413,54 @@
     $('[data-acao]', raiz).addEventListener('click', executa);
     return { cada: 7600, passo() { if (!rodando) { valor.selectedIndex = n++ % 2; executa(); } } };
   };
+  demos.agenda = raiz => {
+    const corpo = $('.ag-corpo', raiz), passos = $$('.ag-passos li', raiz);
+    const servicos = [['Manicure', 45, 40], ['Pé e mão', 90, 75], ['Alongamento em gel', 120, 150]];
+    const ocupados = [[[540, 660], [780, 900]], [[600, 720], [840, 1020]], [[540, 780], [960, 1080]], [[660, 780], [900, 990]]];
+    const dias = [];
+    for (let d = new Date(), i = 0; dias.length < 4; i++) { d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); if (d.getDay()) dias.push(d); }
+    const hora = m => `${p2(Math.floor(m / 60))}:${p2(m % 60)}`, tempo = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h${p2(m % 60)}` : `${m / 60}h`;
+    const livres = (dia, dur) => { const l = []; for (let m = 540; m + dur <= 1080; m += 45) if (!ocupados[dia].some(([a, b]) => m < b && m + dur > a)) l.push(m); return l; };
+    const longo = d => { const s = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); return s[0].toUpperCase() + s.slice(1); };
+    let etapa = 0, serv = null, dia = 0, min = null;
+    const botao = (classe, faz, ...dentro) => { const b = cria('button', '', classe); b.type = 'button'; b.append(...dentro); b.addEventListener('click', faz); return b; };
+    const vai = (e, foco) => { etapa = e; desenha(); if (foco) $('h4', corpo).focus({ preventScroll: true }); };
+    const voltar = (texto, e) => botao('ag-volta', () => vai(e, true), texto);
+    function desenha() {
+      passos.forEach((p, i) => { p.className = i < etapa ? 'foi' : ''; if (i === etapa) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current'); });
+      const titulo = cria('h4', ['Qual serviço?', 'Quando?', 'Confira e confirme', 'Pedido enviado!'][etapa]); titulo.tabIndex = -1;
+      const bloco = cria('div', '', 'ag-etapa'); bloco.append(titulo);
+      if (etapa === 0) servicos.forEach((s, i) => { const t = cria('span'); t.append(cria('b', s[0]), cria('small', tempo(s[1]))); bloco.append(botao('ag-serv', () => { serv = i; min = null; vai(1, true); }, t, cria('strong', `R$ ${s[2]}`))); });
+      if (etapa === 1) {
+        const faixa = cria('div', '', 'ag-dias'), grade = cria('div', '', 'ag-horas');
+        const marca = i => {
+          dia = i; $$('button', faixa).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+          grade.replaceChildren(...livres(i, servicos[serv][1]).map(m => botao('', () => { min = m; vai(2, true); }, hora(m))));
+        };
+        dias.forEach((d, i) => { const q = livres(i, servicos[serv][1]).length; faixa.append(botao('', () => marca(i), cria('small', d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')), cria('b', d.getDate()), cria('small', q === 1 ? '1 vaga' : `${q} vagas`))); });
+        bloco.append(faixa, grade, voltar('Trocar serviço', 0)); marca(dia);
+      }
+      if (etapa >= 2) {
+        const s = servicos[serv], r = cria('div', '', 'ag-resumo');
+        r.append(cria('span', s[0]), cria('b', longo(dias[dia])), cria('span', `${hora(min)} às ${hora(min + s[1])}`), cria('strong', `R$ ${s[2]}`));
+        if (etapa === 2) bloco.append(r, botao('ag-ouro', () => vai(3, true), 'Pedir agendamento'), cria('p', 'O studio confirma pelo WhatsApp.'), voltar('Trocar horário', 1));
+        else { bloco.classList.add('fim'); bloco.prepend(cria('i', '✓', 'ag-certo')); bloco.append(cria('p', 'O studio vai confirmar e você recebe a resposta no WhatsApp.'), r, voltar('Agendar de novo', 0)); }
+      }
+      corpo.replaceChildren(bloco);
+    }
+    desenha();
+    let n = 0;
+    return {
+      cada: 2300,
+      passo() {
+        if (etapa === 0) { serv = n % 3; dia = (n + 1) % 4; vai(1); }
+        else if (etapa === 1) { const l = livres(dia, servicos[serv][1]); if (l.length) { min = l[n % l.length]; vai(2); } else { dia = (dia + 1) % 4; desenha(); } }
+        else if (etapa === 2) vai(3);
+        else { n++; vai(0); }
+      }
+    };
+  };
+
   /* Vitrine: um sistema por vez */
   const abas = $$('[role=tab]'), marcaAba = $('.abas .marca');
   const chave = aba => aba.id.slice(4);
