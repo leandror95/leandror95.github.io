@@ -299,3 +299,5 @@ main>.contato{background:var(--cor);color:var(--noite);padding-block:clamp(5rem,
   .vitrine{display:block;margin-top:.5rem}.paineis article,.paineis article[hidden]{display:block!important;break-inside:avoid}.ficha{padding:.5rem 0}.ficha h3{font-size:1.1rem}
   .empregos,.blocos{margin-top:.6rem}.empregos li{break-inside:avoid}.empregos summary{padding:.4rem 0}.miolo{padding:0 0 .4rem}.blocos a{height:auto;gap:.3rem}.blocos strong{font-size:1.3rem}
 }
+@media (max-width:1050px){.doca{width:min(calc(100% - 1rem),25rem)}.doca a{flex:1 1 auto;min-width:0;padding:0 .15rem}}
+@media (max-width:360px){.doca a{font-size:.66rem}.doca svg{width:19px}.palco{padding:.5rem}}
