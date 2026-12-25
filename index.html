@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script>document.documentElement.classList.add('js');try{const t=localStorage.tema;if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
 <body>
@@ -45,6 +45,7 @@
       <div class="vitrine">
         <div class="abas" role="tablist" aria-label="Sistemas"><i class="marca" aria-hidden="true"></i>
           <button role="tab" type="button" id="aba-fluxo" aria-controls="painel-fluxo" aria-selected="true" tabindex="0" data-cat="integra"><b>FlowConecta</b><span>Integração</span></button>
+          <button role="tab" type="button" id="aba-agenda" aria-controls="painel-agenda" aria-selected="false" tabindex="-1" data-cat="app"><b>agendaAI</b><span>Aplicativo web</span></button>
           <button role="tab" type="button" id="aba-proc" aria-controls="painel-proc" aria-selected="false" tabindex="-1" data-cat="integra"><b>Processador de TXT</b><span>Integração</span></button>
           <button role="tab" type="button" id="aba-agentes" aria-controls="painel-agentes" aria-selected="false" tabindex="-1" data-cat="ia"><b>Time de agentes de IA</b><span>Inteligência artificial</span></button>
           <button role="tab" type="button" id="aba-ponto" aria-controls="painel-ponto" aria-selected="false" tabindex="-1" data-cat="app"><b>Ponto Legal</b><span>Aplicativo</span></button>
@@ -71,6 +72,17 @@
             <div class="ficha">
               <div><h3>FlowConecta</h3><p>Plataforma low-code da NMD Soluções Digitais para integrar sistemas. O fluxo é montado ligando blocos, com gatilhos, regras, requisições a APIs, e-mail e código Python. Clique em um bloco para ver a saída dele. Dados fictícios.</p></div>
               <div><ul class="tec" aria-label="Tecnologias"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul><p>Projeto com código privado.</p></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-agenda" aria-labelledby="aba-agenda" data-demo="agenda" data-cat="app" hidden>
+            <div class="palco"><div class="mini fone ag">
+            <div class="ag-topo"><b>Studio Aurora</b><span>Agende seu horário</span></div>
+            <ol class="ag-passos" aria-label="Etapas"><li>Serviço</li><li>Dia e horário</li><li>Confirmar</li></ol>
+            <div class="ag-corpo"></div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>agendaAI</h3><p>Agendamento online para studio de manicure. A cliente marca em três passos, e o studio cuida de agenda, clientes e caixa, com avisos pelo WhatsApp. Studio e horários fictícios.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Docker</li></ul><p>Projeto com código privado.</p></div>
             </div>
           </article>
           <article role="tabpanel" id="painel-proc" aria-labelledby="aba-proc" data-demo="proc" data-cat="integra" hidden>
@@ -223,6 +235,6 @@
     </section>
   </main>
   <dialog id="lupa" aria-label="Certificado"><button type="button" class="botao">Fechar</button><img alt=""></dialog>
-  <script src="js/curriculo.js"></script>
+  <script src="js/curriculo.js?v=2"></script>
 </body>
 </html>
