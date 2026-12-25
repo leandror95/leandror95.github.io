@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-cat="integra">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leandro Santos | Desenvolvedor de software</title>
+  <meta name="description" content="Currículo de Leandro Santos, desenvolvedor de software no Rio de Janeiro. Integração de sistemas, .NET, Python, SQL Server e IA, com demonstrações que funcionam na página.">
+  <link rel="shortcut icon" href="img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');try{const t=localStorage.tema;if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+</head>
+<body>
+  <a class="pular" href="#sistemas">Pular para os sistemas</a>
+  <nav class="doca" aria-label="Seções"><i class="marca" aria-hidden="true"></i><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Início</span></a><a href="#sistemas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg><span>Sistemas</span></a><a href="#trajetoria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Trajetória</span></a><a href="#certificados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 100 12 6 6 0 000-12zM9 14l-1 7 4-2 4 2-1-7"/></svg><span>Certificados</span></a><a href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contato</span></a></nav>
+  <div class="ajustes">
+    <button id="tema" type="button" aria-label="Trocar entre tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18zM12 3a9 9 0 010 18"/></svg></button>
+    <button id="pausa" type="button" aria-label="Pausar animações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+
+  <main>
+    <section id="inicio" class="inicio">
+      <div class="quem">
+        <div class="eu"><img src="img/leandro.png" width="64" height="64" alt="Foto de Leandro Santos"><p>Desenvolvedor II na LG lugar de gente<br>Rio de Janeiro</p></div>
+        <h1><span><i>Leandro</i></span> <span><i>Santos</i></span></h1>
+        <p class="resumo">Faço sistemas que já existem trabalharem juntos e coloco inteligência artificial dentro dos produtos.</p>
+        <p class="acoes"><a class="botao" href="#contato">Falar comigo</a><a class="botao leve" href="#sistemas">Testar os sistemas</a></p>
+      </div>
+      <div class="forma">
+        <canvas id="tela" aria-hidden="true"></canvas>
+        <div class="oque" role="group" aria-label="O que eu faço">
+          <button type="button" data-cat="integra" data-ir="fluxo" aria-pressed="true">Integrações</button>
+          <button type="button" data-cat="ia" data-ir="agentes" aria-pressed="false">IA</button>
+          <button type="button" data-cat="app" data-ir="ponto" aria-pressed="false">Aplicativos</button>
+          <button type="button" data-cat="mesa" data-ir="hotel" aria-pressed="false">Sistemas</button>
+        </div>
+        <p class="frase"><span id="frase">Dados que saem de um sistema e chegam certos no outro.</span> <a id="exemplo" href="#sistemas">Ver exemplo</a></p>
+      </div>
+    </section>
+
+    <section id="sistemas" class="sistemas">
+      <header><h2>Não precisa imaginar, pode testar</h2><p>Recriações de projetos que desenvolvi. Cada uma roda sozinha até você mexer. Os dados são fictícios e nada é enviado.</p></header>
+      <div class="vitrine">
+        <div class="abas" role="tablist" aria-label="Sistemas"><i class="marca" aria-hidden="true"></i>
+          <button role="tab" type="button" id="aba-fluxo" aria-controls="painel-fluxo" aria-selected="true" tabindex="0" data-cat="integra"><b>FlowConecta</b><span>Integração</span></button>
+          <button role="tab" type="button" id="aba-proc" aria-controls="painel-proc" aria-selected="false" tabindex="-1" data-cat="integra"><b>Processador de TXT</b><span>Integração</span></button>
+          <button role="tab" type="button" id="aba-agentes" aria-controls="painel-agentes" aria-selected="false" tabindex="-1" data-cat="ia"><b>Time de agentes de IA</b><span>Inteligência artificial</span></button>
+          <button role="tab" type="button" id="aba-ponto" aria-controls="painel-ponto" aria-selected="false" tabindex="-1" data-cat="app"><b>Ponto Legal</b><span>Aplicativo</span></button>
+          <button role="tab" type="button" id="aba-despesas" aria-controls="painel-despesas" aria-selected="false" tabindex="-1" data-cat="app"><b>Despesas pessoais</b><span>Aplicativo</span></button>
+          <button role="tab" type="button" id="aba-smtp" aria-controls="painel-smtp" aria-selected="false" tabindex="-1" data-cat="integra"><b>Validador SMTP</b><span>Integração</span></button>
+          <button role="tab" type="button" id="aba-hotel" aria-controls="painel-hotel" aria-selected="false" tabindex="-1" data-cat="mesa"><b>Sistema de hotel</b><span>Sistema de mesa</span></button>
+        </div>
+        <div class="paineis">
+          <article role="tabpanel" id="painel-fluxo" aria-labelledby="aba-fluxo" data-demo="fluxo" data-cat="integra">
+            <div class="palco"><div class="mini janela fc">
+              <div class="barra">FlowConecta</div>
+              <div class="fx">
+                <div class="fx-topo"><span class="fx-estado">Pronto para executar</span><label>Valor do pedido<select><option value="180">R$ 180</option><option value="1250">R$ 1.250</option></select></label><button type="button" data-acao>Executar</button></div>
+                <div class="fx-tela"><svg class="fx-fios" aria-hidden="true"></svg><i class="fx-v">verdadeiro</i><i class="fx-f">falso</i>
+                  <button type="button" class="fx-no" data-n="inicio" data-t="gatilho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8a3 3 0 116 0c0 1-.6 2-1.5 2.6L16 16M12 8l-3.5 7M6 13a3.5 3.5 0 103 5h8M16 14.500a3 3 0 11-1.500 5"/></svg><span><b>Novo pedido</b><small>Webhook</small></span><em hidden>1 item</em></button>
+                  <button type="button" class="fx-no" data-n="dados" data-t="dado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9z"/></svg><span><b>Montar pedido</b><small>Definir campos</small></span><em hidden>1 item</em></button>
+                  <button type="button" class="fx-no" data-n="regra" data-t="logica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l5-6h6M9 12l5 6h6M17 3l3 3-3 3M17 15l3 3-3 3"/></svg><span><b>Valor alto?</b><small>Se (IF)</small></span><em hidden>1 item</em></button>
+                  <button type="button" class="fx-no" data-n="sim" data-t="conector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span><b>Avisar equipe</b><small>Enviar e-mail</small></span><em hidden>1 item</em></button>
+                  <button type="button" class="fx-no" data-n="nao" data-t="conector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Enviar ao ERP</b><small>Requisição HTTP</small></span><em hidden>1 item</em></button>
+                </div>
+                <div class="fx-saida"><span>Saída</span><pre></pre></div>
+              </div>
+            </div></div>
+            <div class="ficha">
+              <div><h3>FlowConecta</h3><p>Plataforma low-code para integrar sistemas. O fluxo é montado ligando blocos, com gatilhos, regras, requisições a APIs, e-mail e código Python. Clique em um bloco para ver a saída dele. Dados fictícios.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul><p>Projeto com código privado.</p></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-proc" aria-labelledby="aba-proc" data-demo="proc" data-cat="integra" hidden>
+            <div class="palco"><div class="mini janela">
+            <div class="barra">ProcessadorTxtSqlserver</div>
+            <div class="proc">
+              <div class="proc-pasta">
+                <span class="proc-nome">C:\temp\monitorada</span>
+                <div class="pasta"><i class="arquivo">.txt</i></div>
+                <button type="button" data-acao>Soltar arquivo</button>
+              </div>
+              <pre class="proc-console" aria-label="Console"></pre>
+              <div class="proc-tabela"><table>
+                <caption>dbo.produtos</caption>
+                <thead><tr><th>codigo</th><th>descritor</th><th>sabor</th><th>preco_lista</th></tr></thead>
+                <tbody></tbody>
+              </table></div>
+            </div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Processador de TXT</h3><p>Vigia uma pasta. Quando chega um arquivo, lê linha a linha, grava no SQL Server e guarda uma cópia de segurança.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>C#</li><li>.NET</li><li>SQL Server</li></ul><a href="https://github.com/leandro-santoslrs/ProcessadorTxtSqlserver" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-agentes" aria-labelledby="aba-agentes" data-demo="agentes" data-cat="ia" hidden>
+            <div class="palco"><div class="mini janela">
+            <div class="barra">Discussion Team</div>
+            <div class="ag">
+              <form class="ag-form"><label class="so-leitor" for="tema-pesquisa">Tema da pesquisa</label><input id="tema-pesquisa" maxlength="48" value="IA no controle de ponto" autocomplete="off"><button data-acao>Pesquisar</button></form>
+              <div class="ag-lider">Coordenação<small>esperando um tema</small></div>
+              <svg class="ag-fios" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0C200 26 50 14 50 40"/><path d="M200 0C200 26 150 14 150 40"/><path d="M200 0C200 26 250 14 250 40"/><path d="M200 0C200 26 350 14 350 40"/></svg>
+              <ul class="ag-time">
+                <li data-f="DuckDuckGo">Reddit<small></small></li>
+                <li data-f="HackerNews">HackerNews<small></small></li>
+                <li data-f="Arxiv">Artigos<small></small></li>
+                <li data-f="DuckDuckGo">Twitter/X<small></small></li>
+              </ul>
+            </div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Time de agentes de IA</h3><p>Quatro agentes pesquisam o mesmo tema em fontes diferentes, e um coordenador encerra quando há consenso. Aqui é uma simulação, sem chamar o modelo.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>Python</li><li>Agno</li><li>Gemini</li></ul><a href="https://github.com/leandro-santoslrs/agno" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-ponto" aria-labelledby="aba-ponto" data-demo="ponto" data-cat="app" hidden>
+            <div class="palco"><div class="mini fone">
+            <div class="app-barra azul">Marcar ponto</div>
+            <div class="pl">
+              <svg viewBox="0 0 24 24" width="92" height="92" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#2196F3" stroke-width="2"/><g stroke="#2196F3" stroke-width="2"><line class="pl-h" x1="12" y1="12" x2="12" y2="8"/><line class="pl-m" x1="12" y1="12" x2="12" y2="6"/></g></svg>
+              <output class="pl-hora">07:55:00</output>
+              <button type="button" data-acao>Marcar Ponto</button>
+              <ul class="pl-lista"></ul>
+            </div>
+            <div class="alerta" hidden><strong>Erro ao processar marcação</strong><span>Aguarde alguns minutos e tente novamente</span><button type="button">Fechar</button></div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Ponto Legal</h3><p>Registra entrada, intervalo e saída, e recusa duas marcações no mesmo minuto. Aqui o relógio anda acelerado.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>Flutter</li><li>Dart</li></ul><a href="https://github.com/leandro-santoslrs/PontoLegal" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-despesas" aria-labelledby="aba-despesas" data-demo="despesas" data-cat="app" hidden>
+            <div class="palco"><div class="mini fone">
+            <div class="app-barra roxo">Despesas Pessoais<button type="button" class="dp-mais" data-acao aria-label="Nova despesa">+</button></div>
+            <div class="dp-grafico"></div>
+            <ul class="dp-lista"></ul>
+            <form class="dp-folha" inert>
+              <label>Título<input name="titulo" maxlength="22" autocomplete="off"></label>
+              <label>Valor (R$)<input name="valor" inputmode="decimal" maxlength="7" autocomplete="off"></label>
+              <button>Nova transação</button>
+            </form>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Despesas pessoais</h3><p>Lança gastos e mostra quanto cada um dos últimos sete dias pesou na semana.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>Flutter</li><li>Dart</li></ul><a href="https://github.com/leandro-santoslrs/expense" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-smtp" aria-labelledby="aba-smtp" data-demo="smtp" data-cat="integra" hidden>
+            <div class="palco"><div class="mini janela classica">
+            <div class="barra">Validador SMTP</div>
+            <form class="sm" novalidate>
+              <label>SMTP:<input name="host" value="smtp.exemplo.com" maxlength="40" autocomplete="off"></label>
+              <label>Porta:<input name="porta" value="587" maxlength="5" inputmode="numeric" autocomplete="off"></label>
+              <label class="sm-largo">E-mail destino:<input name="para" value="equipe@exemplo.com" maxlength="40" autocomplete="off"></label>
+              <label class="sm-ssl"><input type="checkbox" name="ssl" checked>SSL</label>
+              <button data-acao>Enviar</button>
+              <div class="sm-rota" aria-hidden="true"><i></i></div>
+              <pre class="sm-log" aria-label="Registro"></pre>
+            </form>
+            <div class="alerta" hidden><strong></strong><span></span><button type="button">OK</button></div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Validador SMTP</h3><p>Testa a configuração de um servidor de e-mail e registra o resultado. Troque a porta para ver o erro.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>C#</li><li>Windows Forms</li></ul><a href="https://github.com/leandro-santoslrs/AprendendocsharpSmtp" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+          <article role="tabpanel" id="painel-hotel" aria-labelledby="aba-hotel" data-demo="hotel" data-cat="mesa" hidden>
+            <div class="palco"><div class="mini janela classica">
+            <div class="barra">Hotel Freitas Mar</div>
+            <div class="ht-menu" aria-hidden="true"><b>Cadastros</b><span>Produtos</span><span>Movimentações</span><span>Reservas</span><span>Check In/Out</span></div>
+            <div class="ht">
+              <form class="ht-form" novalidate>
+                <label>Nome:<input name="nome" maxlength="24" autocomplete="off"></label>
+                <label>Cargo:<select name="cargo"><option>Recepcionista</option><option>Camareira</option><option>Gerente</option></select></label>
+                <button data-acao>Salvar</button>
+                <table><thead><tr><th>Id</th><th>Nome</th><th>Cargo</th></tr></thead><tbody></tbody></table>
+              </form>
+              <dl class="ht-lado"><dt>Quartos disponíveis</dt><dd>10</dd><dt>Quartos ocupados</dt><dd>5</dd><dt>Reservas</dt><dd>5</dd></dl>
+            </div>
+            <div class="alerta" hidden><strong></strong><span></span><button type="button">OK</button></div>
+          </div></div>
+            <div class="ficha">
+              <div><h3>Sistema de hotel</h3><p>Programa de mesa com login e cadastro de funcionários, cargos e produtos. Desenvolvido acompanhando um curso de C#.</p></div>
+              <div><ul class="tec" aria-label="Tecnologias"><li>C#</li><li>Windows Forms</li></ul><a href="https://github.com/leandro-santoslrs/SistemaHotelC-" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trajetoria" class="trajetoria">
+      <header><h2>Do suporte ao código</h2><p>Comecei atendendo quem usa os sistemas. Hoje eu os desenvolvo.</p></header>
+      <ol class="empregos">
+        <li><details open><summary><time>2022 a hoje</time><span><b>Desenvolvedor II</b>LG lugar de gente</span><i aria-hidden="true"></i></summary>
+          <div class="miolo"><p>Integro sistemas corporativos com soluções de inteligência artificial no Azure, do levantamento de requisitos à infraestrutura, aos testes e à entrega.</p><p>Também desenvolvo chatbots e agentes, documento e treino a equipe. Comecei na Norber, empresa da LG, como analista de implantação júnior.</p><small>04/2022 a hoje</small></div></details></li>
+        <li><details><summary><time>2016 a 2022</time><span><b>Suporte técnico de software</b>NSP Tecnologias</span><i aria-hidden="true"></i></summary>
+          <div class="miolo"><p>Administrei sistemas de controle de acesso e o Linux embarcado das catracas Digicon.</p><p>Planejei e documentei testes das aplicações web, escrevi consultas e relatórios em SQL Server e Oracle, e treinei clientes.</p><small>11/2016 a 02/2022</small></div></details></li>
+        <li><details><summary><time>2016</time><span><b>Suporte técnico</b>SMI Memorial Saúde</span><i aria-hidden="true"></i></summary>
+          <div class="miolo"><p>Atendi usuários, cuidei da manutenção da unidade, do controle de ativos e do sistema de ponto Secullum.</p><small>05/2016 a 11/2016</small></div></details></li>
+        <li><details><summary><time>2014 a 2016</time><span><b>Suporte técnico</b>Laboratório Químico Farmacêutico do Exército</span><i aria-hidden="true"></i></summary>
+          <div class="miolo"><p>Atendi usuários e administrei servidores Windows e Linux e os sistemas internos.</p><small>03/2014 a 02/2016</small></div></details></li>
+      </ol>
+      <p class="formacao"><b>Formação</b>Análise e Desenvolvimento de Sistemas, Unisuam (cursando)</p>
+    </section>
+
+    <section class="linguagens" aria-labelledby="t-ling">
+      <header><h2 id="t-ling">As linguagens que mais uso</h2><p>O tamanho mostra quantos repositórios públicos tenho em cada uma, em dezembro de 2026. Toque para ver no GitHub.</p></header>
+      <div id="blocos" class="blocos"></div>
+    </section>
+
+    <section id="certificados" class="certificados">
+      <header><h2>Certificados</h2><div class="setas"><button type="button" data-d="-1" aria-label="Certificados anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Próximos certificados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></header>
+      <ul id="certs"></ul>
+    </section>
+
+    <section id="contato" class="contato">
+      <h2>Tem um sistema que precisa conversar com outro?</h2>
+      <div class="linha-email"><a href="mailto:leandrolrs955@gmail.com">leandrolrs955@gmail.com</a><button id="copiar" class="botao" type="button">Copiar e-mail</button></div>
+      <p class="acoes"><a class="botao leve" href="https://wa.me/5521986049254" target="_blank" rel="noopener">WhatsApp</a><a class="botao leve" href="https://www.linkedin.com/in/leandro-santos-1a8446134/" target="_blank" rel="noopener">LinkedIn</a><a class="botao leve" href="https://github.com/leandro-santoslrs" target="_blank" rel="noopener">GitHub</a><button id="imprimir" class="botao leve" type="button">Salvar em PDF</button></p>
+      <p id="aviso" class="so-leitor" role="status"></p>
+    </section>
+  </main>
+  <dialog id="lupa" aria-label="Certificado"><button type="button" class="botao">Fechar</button><img alt=""></dialog>
+  <script src="js/curriculo.js"></script>
+</body>
+</html>
